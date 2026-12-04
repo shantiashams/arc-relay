@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ARC RELAY — Machine Telemetry Terminal</title>
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="graphics.css">
+  <link rel="stylesheet" href="recorder.css">
+  <link rel="stylesheet" href="input.css">
+  <link rel="stylesheet" href="devicefx.css">
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="voice-controls.css">
+</head>
+<body>
+<svg class="symbol-source" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M1 13h4l3-8 4 15 3-10 2 3h6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M5 19a4.5 4.5 0 1 1 .5-9 6.3 6.3 0 0 1 12 .7A4.3 4.3 0 1 1 18 19z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><path d="M3 13 6 5h12l3 8v5H3zM3 13h18M15 16h3"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 19v-3m5 3v-7m5 7V9m5 10V5m5 14V2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM8 1v4m8-4v4M8 19v4m8-4v4M1 8h4m-4 8h4M19 8h4m-4 8h4"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="m14 2-9 12h6l-1 8 9-13h-6z"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 40 40"><g fill="currentColor"><path id="fan-blade" d="M18 15c-4-1-7-5-6-9 3-1 6 .2 9 2-1 2-2 4-1 7z"/><use href="#fan-blade" transform="rotate(60 20 20)"/><use href="#fan-blade" transform="rotate(120 20 20)"/><use href="#fan-blade" transform="rotate(180 20 20)"/><use href="#fan-blade" transform="rotate(240 20 20)"/><use href="#fan-blade" transform="rotate(300 20 20)"/><circle cx="20" cy="20" r="3"/></g></symbol>
+</defs></svg>
+<div class="shell">
+  <header class="mast">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true"><path fill="currentColor" d="M1 37 20 7h11L12 37zM20 37 34 15l6 9-8 13zM29 44l11-17 10 17z"/><path d="M1 44h21" stroke="currentColor" stroke-width="2"/></svg>
+      <div><h1>ARC RELAY</h1><div class="brand-sub">MACHINE TELEMETRY TERMINAL</div></div>
+      <span class="release">R3.3</span>
+    </div>
+    <div class="fan-bank" id="fan-bank" aria-label="Fan tachometers"></div>
+    <div class="mast-right">
+      <div class="link-block"><span class="eyebrow">SENSOR UPLINK</span><strong id="link-state" class="link-pill"><i></i>CONNECTING</strong></div>
+      <div class="time-block"><div id="clock" class="clock">--:--:--</div><div id="date" class="micro">LOCAL SYSTEM TIME</div></div>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="Terminal views">
+    <div class="tabset" role="tablist" aria-label="Workspace">
+      <button class="tab active" role="tab" aria-selected="true" data-view="overview"><svg><use href="#i-grid"/></svg>Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="sensors"><svg><use href="#i-chip"/></svg>Sensor matrix</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="recap"><svg><use href="#i-wave"/></svg>Session recap</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="environment"><svg><use href="#i-sun"/></svg>Environment</button>
+    </div>
+    <button class="settings-trigger" id="open-settings"><svg><use href="#i-sliders"/></svg>Configure</button>
+  </nav>
+  <main id="overview" class="page overview active">
+    <section class="panel compute">
+      <div class="panel-heading"><h2><svg><use href="#i-wave"/></svg>Compute load</h2><span class="tag">120 S</span></div>
+      <div class="compute-body">
+        <div class="compute-row"><div class="meter-title"><span class="eyebrow">CENTRAL PROCESSOR</span><span class="chip-code">CPU</span></div><div class="compute-val"><div><strong id="cpu-load">—</strong><small>%</small></div><svg id="cpu-chart" class="spark" viewBox="0 0 160 42" preserveAspectRatio="none" aria-label="CPU load history"></svg></div><div class="device-name" id="cpu-name">Awaiting processor</div></div>
+        <div class="compute-row gpu"><div class="meter-title"><span class="eyebrow">GRAPHICS PROCESSOR</span><span class="chip-code">GPU</span></div><div class="compute-val"><div><strong id="gpu-load">—</strong><small>%</small></div><svg id="gpu-chart" class="spark" viewBox="0 0 160 42" preserveAspectRatio="none" aria-label="GPU load history"></svg></div><div class="device-name" id="gpu-name">Awaiting graphics adapter</div></div>
+        <div class="memory"><div class="meter-title"><span class="eyebrow">SYSTEM MEMORY</span><b id="mem-load">—%</b></div><div class="track segmented"><i id="mem-bar"></i></div><p id="mem-info" class="micro">— / — GiB</p></div>
+      </div>
+    </section>
+    <section class="panel chassis">
+      <div class="panel-heading"><h2><svg><use href="#i-layers"/></svg>Chassis scanner</h2><button class="module-button" id="toggle-xray" aria-pressed="false">Chassis X-ray <span>↗</span></button></div>
+      <div class="chassis-viewport"><canvas id="chassis-canvas" aria-label="Animated three-dimensional laptop chassis schematic"></canvas><div class="chassis-id"><span class="eyebrow">HARDWARE PROFILE</span><strong id="host-model">LOCAL MACHINE</strong></div></div>
+      <div class="chassis-readings"><div><span class="eyebrow">CPU TEMP</span><b id="cpu-clock">—</b></div><div><span class="eyebrow">GPU TEMP</span><b id="gpu-temp">—</b></div><div><span class="eyebrow">GPU POWER</span><b id="gpu-power">—</b></div><div><span class="eyebrow">BATTERY</span><b id="bat-pct">—</b></div></div>
+      <div class="xray-transport"><div><i class="led"></i><strong id="xr-mode">LIVE</strong><time id="xr-time"></time></div><div><button id="xr-to-recap">Session recap ↗</button><button id="xr-live" hidden>Return to live</button></div></div>
+    </section>
+    <section class="panel weather">
+      <div class="panel-heading"><h2><svg><use href="#i-cloud"/></svg>Weather station</h2><span class="tag" id="wx-status">SYNC</span></div>
+      <div class="weather-body">
+        <div class="place"><i class="pin"></i><span id="wx-place">Weather station</span></div>
+        <div class="weather-current"><div><div class="temperature" id="wx-temp">—°</div><strong id="wx-condition">Acquiring forecast</strong></div><svg class="weather-art" id="wx-art" viewBox="0 0 100 77" aria-hidden="true"></svg></div>
+        <div class="weather-details"><div><span>Humidity</span><b id="wx-humidity">—</b></div><div><span>Wind</span><b id="wx-wind">—</b></div><div><span>Pressure</span><b id="wx-pressure">—</b></div></div>
+        <div class="forecast-list" id="wx-forecast"></div>
+        <div class="credit">FORECAST VIA OPEN-METEO</div>
+      </div>
+    </section>
+    <section class="panel storage">
+      <div class="panel-heading"><h2><svg><use href="#i-drive"/></svg>Storage array</h2><span class="tag" id="disk-count">VOLUMES</span></div>
+      <div class="storage-body"><div class="volumes" id="volumes"></div><div class="io-pair"><div><span class="eyebrow">READ RATE</span><b id="disk-read">—</b></div><div><span class="eyebrow">WRITE RATE</span><b id="disk-write">—</b></div></div></div>
+    </section>
+    <section class="panel signal">
+      <div class="panel-heading"><h2><svg><use href="#i-signal"/></svg>Signal monitor</h2><span class="tag" id="network-name">NETWORK</span></div>
+      <div class="signal-body"><div class="network-line"><span><i class="line-key"></i>RX <b id="net-rx">—</b></span><span><i class="line-key amber"></i>TX <b id="net-tx">—</b></span><span class="micro" id="net-scale">120 S</span></div>
+      <div class="scope"><svg id="network-chart" viewBox="0 0 560 65" preserveAspectRatio="none" aria-label="Receive and transmit throughput history"></svg></div>
+      <div class="audio-line"><div><span class="eyebrow">AUDIO SPECTRUM</span><span id="media-label">System audio</span></div><canvas id="audio-canvas" aria-label="Stereo system audio frequencies"></canvas></div></div>
+    </section>
+    <section class="panel events">
+      <div class="panel-heading"><h2><svg><use href="#i-terminal"/></svg>Event console</h2><button class="module-button" id="console-recap">Recap ↗</button></div>
+      <div class="event-body"><div class="logs" id="logs" role="log"></div><form class="prompt" id="command-form"><label for="terminal-input">arc<span>❯</span></label><input id="terminal-input" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Terminal command"><button type="submit" id="run-command" aria-label="Run command">Run</button></form></div>
+    </section>
+    <section class="panel xr-info">
+      <div class="panel-heading"><h2><svg><use href="#i-chip"/></svg>GPU inspection</h2><span class="tag">X-RAY</span></div>
+      <div class="xr-body"><div><div class="eyebrow">GRAPHICS ADAPTER</div><h3 id="xr-gpu">Graphics adapter</h3></div>
+        <div class="xr-grid"><div><span class="eyebrow">THERMAL</span><b id="xr-thermal">—</b></div><div><span class="eyebrow">BOARD POWER</span><b id="xr-watts">—</b></div><div><span class="eyebrow">COOLING FAN</span><b id="xr-rpm">—</b></div><div><span class="eyebrow">GPU LOAD</span><b id="xr-load">—</b></div></div>
+        <div class="xr-extra"><div><span>Core clock</span><b id="xr-clock">—</b></div><div><span>VRAM used</span><b id="xr-vram">—</b></div></div>
+      </div>
+    </section>
+    <section class="panel xr-scope"><div class="panel-heading"><h2><svg><use href="#i-wave"/></svg>GPU signal traces</h2><span class="tag">120 S</span></div><div id="xr-plot" class="trace-holder"></div></section>
+  </main>
+  <main id="sensors" class="page detail-page" hidden>
+    <section class="panel detail-wide"><div class="panel-heading"><h2><svg><use href="#i-chip"/></svg>Logical processor array</h2><span class="tag" id="cores-count">CPU</span></div><div class="detail-pad"><h3 id="matrix-cpu">Central processor</h3><div id="core-grid" class="core-grid"></div><div id="thermal-history"></div></div></section>
+    <section class="panel"><div class="panel-heading"><h2><svg><use href="#i-layers"/></svg>Graphics adapter</h2></div><div class="detail-pad" id="matrix-gpu"></div></section>
+    <section class="panel"><div class="panel-heading"><h2><svg><use href="#i-wave"/></svg>System counters</h2></div><div class="detail-pad" id="matrix-system"></div></section>
+    <section class="panel"><div class="panel-heading"><h2><svg><use href="#i-drive"/></svg>Volumes &amp; I/O</h2></div><div class="detail-pad" id="matrix-storage"></div></section>
+    <section class="panel"><div class="panel-heading"><h2><svg><use href="#i-power"/></svg>Power &amp; sensors</h2></div><div class="detail-pad" id="matrix-power"></div></section>
+    <div class="inventory-strip" id="inventory-strip" aria-label="Installed memory and active display modes"></div>
+  </main>
+  <main id="environment" class="page env-page" hidden>
+    <section class="panel env-station"><div class="panel-heading"><h2><svg><use href="#i-cloud"/></svg>Station conditions</h2><span class="tag" id="env-status">SYNC</span></div><div class="detail-pad"><div class="eyebrow">OBSERVATION STATION</div><h3 id="env-place">Weather station</h3><div class="env-hero"><div id="env-temp">—°</div><svg id="env-art" viewBox="0 0 100 77"></svg></div><h3 id="env-condition">Acquiring forecast</h3><div id="env-details"></div></div></section>
+    <section class="panel env-days"><div class="panel-heading"><h2><svg><use href="#i-sun"/></svg>Four-day outlook</h2><span class="tag">OPEN-METEO</span></div><div id="daily-cards"></div></section>
+    <section class="panel solar"><div class="panel-heading"><h2><svg><use href="#i-wave"/></svg>Solar window</h2><span class="tag">STATION LOCAL TIME</span></div><div class="solar-inner"><svg viewBox="0 0 400 85" id="solar-plot" aria-label="Sunrise to sunset daylight arc"></svg><div><span>Sunrise <b id="sunrise">—</b></span><span>Sunset <b id="sunset">—</b></span></div></div></section>
+  </main>
+  <main id="recap" class="page recap-page" hidden>
+    <section class="panel recap-traces">
+      <div class="panel-heading"><h2><svg><use href="#i-wave"/></svg>Session recorder</h2><span class="tag" id="rec-state">CONNECTING</span></div>
+      <div class="rec-tools"><div class="periods" aria-label="Recording period"><button data-period="30" aria-pressed="true">30 min</button><button data-period="60">1 hour</button><button data-period="240">4 hours</button><button data-period="mark" disabled>Marked session</button></div><button class="module-button" id="mark-session">Start session</button></div>
+      <div class="rec-time"><h3 id="rec-span">Awaiting recorder</h3><span class="micro" id="rec-count">0 SAMPLES</span></div>
+      <div id="rec-plot" class="trace-holder"></div>
+      <div class="rec-playhead"><label for="rec-slider" class="eyebrow">PLAYHEAD</label><input id="rec-slider" aria-label="Recorded sample" type="range" min="0" max="0" step="1" value="0" disabled><time id="rec-clock">—</time></div>
+    </section>
+    <section class="panel recap-peaks"><div class="panel-heading"><h2><svg><use href="#i-signal"/></svg>Recorded peaks</h2></div><div class="peak-list" id="peak-list"></div></section>
+    <section class="panel recap-brief"><div class="panel-heading"><h2><svg><use href="#i-terminal"/></svg>Session notes</h2></div><div class="rec-brief-body"><p id="rec-summary">Waiting for measurements.</p><p id="rec-cooling"></p></div></section>
+    <section class="panel recap-sample"><div class="panel-heading"><h2><svg><use href="#i-layers"/></svg>Selected sample</h2><button class="module-button" id="rec-inspect" disabled>Inspect in X-ray ↗</button></div><div id="rec-sample" class="sample-values"></div></section>
+  </main>
+  <footer><div><span class="footer-prompt">&gt;_</span><span id="os-label">LOCAL SYSTEM</span></div><span class="footer-credit">(Made by SHANTIASHAMS)</span><div class="footer-right"><span id="uptime">UPTIME —</span><i></i><span id="resolution">DISPLAY —</span><svg class="footer-ticks" viewBox="0 0 42 12"><path d="M1 11 7 1m0 10 6-10m0 10 6-10m0 10 6-10m0 10 6-10m0 10 6-10"/></svg></div></footer>
+</div>
+<div id="settings-scrim" hidden></div>
+<aside id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden><div class="panel-heading"><h2 id="settings-title"><svg><use href="#i-sliders"/></svg>Terminal configuration</h2><button class="icon-button" id="close-settings" aria-label="Close settings"><svg><use href="#i-cross"/></svg></button></div>
+  <div class="settings-inner" id="settings-scroll" tabindex="0" role="region" aria-label="Configuration settings"><div class="settings-content"><span class="eyebrow">COLOR PRESETS</span><div class="presets"><button data-preset="phosphor"><i></i>Phosphor</button><button data-preset="glacier"><i></i>Glacier</button><button data-preset="amber"><i></i>Amber</button></div>
+  <div class="color-inputs"><label>Primary<input type="color" id="set-primarycolor"></label><label>Accent<input type="color" id="set-accentcolor"></label><label>Background<input type="color" id="set-backgroundcolor"></label></div>
+  <label class="station-field">Welcome name<input id="set-welcomename" type="text" maxlength="40" autocomplete="off" placeholder="Operator" dir="auto"></label><button class="action" id="use-name">Save name &amp; preview welcome <span>↗</span></button>
+  <fieldset class="voice-prefs"><legend>Welcome briefing</legend>
+    <label class="switch-line">Speak on welcome<input type="checkbox" id="set-spokenwelcome"></label>
+    <div class="voice-choices">
+      <div class="voice-picker" role="group" aria-label="Briefing voice">
+        <button type="button" id="voice-prev" aria-label="Previous voice">‹</button>
+        <div aria-live="polite"><strong id="voice-choice">Automatic</strong><small id="voice-source">Finding local voices…</small></div>
+        <button type="button" id="voice-next" aria-label="Next voice">›</button>
+      </div>
+      <label for="set-speechrate">Speaking speed <output id="voice-speed" for="set-speechrate"></output></label>
+      <input id="set-speechrate" type="range" min="-4" max="4" step="1">
+      <label for="set-speechvolume">Voice volume <output id="voice-level" for="set-speechvolume"></output></label>
+      <input id="set-speechvolume" type="range" min="0" max="100" step="1">
+    </div>
+    <button type="button" class="action" id="preview-briefing">Preview briefing <span>▷</span></button>
+  </fieldset>
+  <label class="station-field">Weather station<input id="set-weatherlocation" type="text" maxlength="100" placeholder="City, country or latitude, longitude"></label><button class="action" id="use-station">Update station <span>↗</span></button>
+  <div id="switches"></div><button class="action" id="replay">Reload &amp; rescan hardware <span>↻</span></button>
+  <fieldset class="fx-preview"><legend>Preview device alert</legend>
+    <div class="fx-devices"><button type="button" data-fx-family="usb" aria-pressed="true">USB</button><button type="button" data-fx-family="audio" aria-pressed="false">Audio</button><button type="button" data-fx-family="bluetooth" aria-pressed="false">Bluetooth</button><button type="button" data-fx-family="wifi" aria-pressed="false">Wi-Fi</button><button type="button" data-fx-family="ethernet" aria-pressed="false">Ethernet</button><button type="button" data-fx-family="charger" aria-pressed="false">Charger</button></div>
+    <div class="fx-actions"><button type="button" data-fx-action="connected">Connect</button><button type="button" data-fx-action="disconnected">Disconnect</button></div>
+  </fieldset>
+  <p class="settings-help" id="settings-help">Your browser saves these settings locally.</p></div></div>
+  <div class="settings-pager" hidden>
+    <button type="button" id="settings-up" aria-controls="settings-scroll">↑ Scroll up</button>
+    <button type="button" id="settings-down" aria-controls="settings-scroll">↓ Scroll down</button>
+  </div>
+</aside>
+<script src="graphics.js"></script>
+<script src="weather.js"></script>
+<script src="thermal.js"></script>
+<script src="instruments.js"></script>
+<script src="memory.js"></script>
+<script src="calculator.js"></script>
+<script src="devicefx.js"></script>
+<script src="discovery.js"></script>
+<script src="briefing.js"></script>
+<script src="voice.js"></script>
+<script src="voice-controls.js"></script>
+<script src="welcome.js"></script>
+<script src="settings-scroll.js"></script>
+<script src="terminal.js"></script>
+<script src="input.js"></script>
+</body>
+</html>

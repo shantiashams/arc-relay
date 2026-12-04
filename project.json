@@ -1,0 +1,72 @@
+{
+  "title": "Arc Relay",
+  "description": "A telemetry terminal with a spoken operator briefing, animated local forecast and system temperatures, a lift-away laptop X-ray and customizable colors. The optional Windows companion provides offline speech, hardware discovery, four hours of local sensor history and 3D device alerts.",
+  "type": "web",
+  "version": 1,
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "tags": ["Technology"],
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "primarycolor": {
+        "order": 100, "index": 0, "text": "Phosphor color", "type": "color",
+        "value": "0.658824 0.952941 0.752941"
+      },
+      "accentcolor": {
+        "order": 101, "index": 1, "text": "Accent color", "type": "color",
+        "value": "1 0.729412 0.462745"
+      },
+      "backgroundcolor": {
+        "order": 102, "index": 2, "text": "Terminal background", "type": "color",
+        "value": "0.039216 0.062745 0.058824"
+      },
+      "bootsequence": {
+        "order": 103, "index": 3, "text": "3D boot sequence", "type": "bool", "value": true
+      },
+      "animations": {
+        "order": 104, "index": 4, "text": "Animate the chassis scanner", "type": "bool", "value": true
+      },
+      "scanlines": {
+        "order": 105, "index": 5, "text": "Display scanlines", "type": "bool", "value": true
+      },
+      "audioreactive": {
+        "order": 106, "index": 6, "text": "System audio spectrum", "type": "bool", "value": true
+      },
+      "clock24": {
+        "order": 107, "index": 7, "text": "24-hour clock", "type": "bool", "value": true
+      },
+      "weatherenabled": {
+        "order": 108, "index": 8, "text": "Online weather station", "type": "bool", "value": true
+      },
+      "weatherlocation": {
+        "order": 109, "index": 9, "text": "Weather city or latitude, longitude",
+        "type": "textinput", "value": "Tehran, IR", "condition": "weatherenabled.value"
+      },
+      "temperatureunit": {
+        "order": 110, "index": 10, "text": "Weather temperature unit",
+        "type": "combo", "value": "C", "condition": "weatherenabled.value",
+        "options": [{"label": "Celsius (°C)", "value": "C"}, {"label": "Fahrenheit (°F)", "value": "F"}]
+      },
+      "devicealerts": {
+        "order": 111, "index": 11, "text": "3D device connection alerts", "type": "bool", "value": true
+      },
+      "welcomename": {
+        "order": 112, "index": 12, "text": "Welcome name", "type": "textinput", "value": "Operator"
+      },
+      "spokenwelcome": {
+        "order": 113, "index": 13, "text": "Speak the welcome briefing", "type": "bool", "value": true
+      },
+      "briefingvoice": {
+        "order": 114, "index": 14, "text": "Briefing voice (auto or installed voice name)", "type": "textinput", "value": "auto", "condition": "spokenwelcome.value"
+      },
+      "speechrate": {
+        "order": 115, "index": 15, "text": "Speaking speed", "type": "slider", "min": -4, "max": 4, "value": 0, "integer": true, "condition": "spokenwelcome.value"
+      },
+      "speechvolume": {
+        "order": 116, "index": 16, "text": "Welcome voice volume", "type": "slider", "min": 0, "max": 100, "value": 65, "integer": true, "condition": "spokenwelcome.value"
+      }
+    }
+  }
+}

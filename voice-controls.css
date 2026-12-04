@@ -1,0 +1,15 @@
+.voice-prefs{min-width:0;margin:0 0 .9rem;padding:0 .7rem .15rem;border:1px solid var(--border);color:var(--soft)}
+.voice-prefs legend{padding:0 .4rem;color:var(--arc-mint);font:.7rem var(--mono)}
+.voice-prefs .switch-line{border-top:0}
+.voice-picker{display:grid;grid-template-columns:2rem minmax(0,1fr) 2rem;border:1px solid var(--border);align-items:stretch;background:var(--base);margin:.25rem 0 .65rem}
+.voice-picker button{color:var(--arc-mint);font:1.35rem var(--display)}
+.voice-picker button:hover:enabled{background:rgba(var(--primary-rgb),.1)}
+.voice-picker button:disabled{color:var(--low);cursor:default}
+.voice-picker div{text-align:center;align-self:center;padding:.35rem 0;min-width:0}
+.voice-picker strong,.voice-picker small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voice-picker strong{font:600 .96rem var(--display);color:var(--text)}
+.voice-picker small{font:.61rem var(--mono);color:var(--muted);margin-top:.1rem}
+.voice-choices>label{display:flex;justify-content:space-between;font:.72rem var(--mono);color:var(--muted)}
+.voice-choices output{color:var(--text)}
+.voice-choices>input{width:100%;margin:.28rem 0 .58rem;accent-color:var(--arc-mint)}
+.voice-prefs .action{margin:.25rem 0 .55rem}

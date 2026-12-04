@@ -1,0 +1,55 @@
+.arc-device-fx {
+  --fx-ink: var(--arc-mint,#a8f3c0);
+  --fx-hot: var(--arc-amber,#ffba76);
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--text,#e0ece3);
+  background: radial-gradient(ellipse at center,rgba(4,10,9,.35) 0%,rgba(4,10,9,.13) 49%,transparent 77%);
+  font-family: var(--display,Arial,sans-serif);
+}
+.arc-device-fx[hidden] { display:none; }
+.arc-device-fx * {box-sizing:border-box}
+.arc-fx-shell {
+  position:relative;
+  width:clamp(490px,62vw,1100px);
+  max-width:94vw;
+  height:clamp(210px,31.5vh,445px);
+  max-height:68vh;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid var(--fx-ink);
+  box-shadow:0 1.2rem 5rem #020705b5,inset 0 0 2rem #050c08;
+  background:linear-gradient(105deg,var(--base,#0a100f) 4%,var(--panel,#101b16) 58%,var(--base,#0a100f) 100%);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,13px 100%,0 calc(100% - 13px));
+  will-change:transform,opacity;
+}
+.arc-fx-shell:before,.arc-fx-shell:after {content:"";position:absolute;width:20px;height:1px;background:var(--fx-ink);z-index:2;transform:rotate(45deg)}
+.arc-fx-shell:before{right:-3px;top:6px}.arc-fx-shell:after{left:-4px;bottom:6px}
+.arc-fx-head {position:absolute;left:3.2%;right:3.2%;top:7%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 clamp(8px,.61vw,13px)/1 var(--mono,Consolas,monospace);text-transform:uppercase;letter-spacing:.12em;color:var(--fx-ink);z-index:2}
+.arc-fx-head span:first-child{display:flex;align-items:center;gap:8px}.arc-fx-head span:first-child:before{content:"";width:24px;height:8px;background:repeating-linear-gradient(120deg,transparent 0 3px,var(--fx-ink) 3px 5px)}
+.arc-fx-head time {color:var(--muted,#8d9b92);white-space:nowrap}
+.arc-fx-copy {position:absolute;left:4.25%;top:52%;transform:translateY(-50%);width:37%;z-index:2;text-shadow:0 1px 9px var(--base,#0a100f)}
+.arc-fx-family {display:block;color:var(--fx-hot);font:500 clamp(8px,.65vw,14px)/1.25 var(--mono,Consolas,monospace);letter-spacing:.16em;text-transform:uppercase}
+.arc-fx-action {display:block;font:650 clamp(31px,3.75vw,82px)/.99 var(--display,Arial,sans-serif);letter-spacing:-.025em;margin:.12em 0 .22em;}
+.arc-fx-name {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:500 clamp(11px,1.04vw,22px)/1.24 var(--display,Arial,sans-serif);color:var(--soft,#b2c2b7)}
+.arc-fx-supply{display:block;margin-top:.75em;border-left:2px solid currentColor;padding-left:.6em;font:500 clamp(10px,.76vw,16px)/1.3 var(--mono,Consolas,monospace);color:var(--fx-ink)}
+.arc-fx-supply[hidden]{display:none}
+.arc-device-fx[data-action=disconnected] .arc-fx-supply{color:var(--fx-hot)}
+.arc-fx-art {position:absolute;top:13%;left:38%;width:61%;height:76%;display:block}
+.arc-fx-track {position:absolute;left:4.25%;right:3.2%;bottom:7%;height:2px;overflow:hidden;background:var(--border,#2a3a31)}
+.arc-fx-track i {display:block;width:100%;height:100%;background:var(--fx-ink);transform-origin:left center;}
+.arc-device-fx[data-action=disconnected] .arc-fx-track i {background:var(--fx-hot)}
+@media(max-aspect-ratio:4/5){.arc-fx-shell{width:88vw;height:clamp(235px,48vw,420px)}.arc-fx-action{font-size:clamp(26px,5.9vw,54px)}.arc-fx-name{font-size:clamp(11px,2.2vw,19px)}}
+@media(max-width:420px){.arc-fx-shell{height:265px}.arc-fx-art{left:24%;width:74%;height:58%;top:24%}.arc-fx-copy{left:5%;width:48%;top:42%}.arc-fx-name{max-width:90%}.arc-fx-action{font-size:24px}.arc-fx-head{font-size:7px}}
+.fx-preview{border:0;padding:0;margin:.25rem 0 .9rem}
+.fx-preview legend{padding:0;font:.72rem var(--mono);color:var(--muted)}
+.fx-devices,.fx-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-top:.38rem}
+.fx-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx-preview button{font:.7rem var(--mono);background:var(--base);color:var(--text);border:1px solid var(--border);padding:.5rem .15rem}
+.fx-preview button[aria-pressed=true]{background:rgba(var(--primary-rgb),.11);border-color:var(--arc-mint);color:var(--arc-mint)}
+.fx-preview button:hover,.fx-preview button:focus-visible{border-color:var(--arc-mint);color:var(--arc-mint)}

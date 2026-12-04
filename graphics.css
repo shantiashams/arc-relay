@@ -1,0 +1,165 @@
+#chassis-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#chassis-canvas:active { cursor: grabbing; }
+#chassis-canvas.arc-has-hotspot { cursor: pointer; }
+#chassis-canvas:focus-visible { outline: 1px solid var(--arc-amber); outline-offset: -3px; }
+
+html:not(.arc-startup-ready) .shell, html.arc-welcome-active .shell { visibility: hidden; }
+
+.arc-boot {
+  --boot-ink: var(--arc-mint, var(--accent, #a1edc2));
+  --boot-hot: var(--arc-amber, var(--amber, #f4b575));
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(24px, 5.8vw, 110px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: Consolas, "Lucida Console", monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--boot-ink);
+  background-color: #080b0c;
+  background-image: radial-gradient(ellipse at 68% 48%, rgba(54,86,69,.13), transparent 53%), linear-gradient(rgba(160,205,180,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(160,205,180,.025) 1px, transparent 1px);
+  background-size: auto, 38px 38px, 38px 38px;
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity .18s ease;
+}
+.arc-boot.arc-boot-out { opacity: 0; pointer-events: none; }
+.arc-boot .arc-boot-top, .arc-boot .arc-boot-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.arc-boot .arc-boot-top {
+  border-top: 1px solid rgba(155,197,174,.29);
+  padding-top: 15px;
+}
+.arc-boot .arc-boot-ident {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.arc-boot .arc-boot-ident::before {
+  content: "";
+  width: 24px;
+  height: 15px;
+  background: repeating-linear-gradient(117deg, transparent 0 3px, var(--boot-hot) 3px 5px);
+}
+.arc-boot .arc-boot-skip {
+  appearance: none;
+  border: 1px solid rgba(155,197,174,.31);
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  background: transparent;
+  padding: 8px 11px;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.arc-boot .arc-boot-skip:focus-visible, .arc-boot .arc-boot-skip:hover { border-color: var(--boot-hot); }
+.arc-boot .arc-boot-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(8px, 1.6vh, 18px);
+  pointer-events: none;
+}
+.arc-boot .arc-boot-art {
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  right: -4%;
+  width: 65%;
+  height: 96%;
+}
+.arc-boot .arc-boot-mode { color: var(--boot-hot); font-weight: 600; letter-spacing: .2em; }
+.arc-boot .arc-boot-name {
+  margin: 0 0 .16em -.045em;
+  color: #e0ede4;
+  font-family: "Arial Narrow", "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: clamp(54px, 8.9vw, 192px);
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: -.078em;
+  text-align: left;
+}
+.arc-boot .arc-boot-name b { font: inherit; color: var(--boot-ink); }
+.arc-boot .arc-boot-inventory {
+  width: 45%;
+  max-width: 41em;
+  margin: .55em 0;
+  border-top: 1px solid rgba(155,197,174,.27);
+  font: clamp(9px,.76vw,15px)/1.5 var(--mono, Consolas, monospace);
+  letter-spacing: .05em;
+}
+.arc-boot-channel {
+  display: grid;
+  grid-template-columns: 1.05em 7.2em minmax(0,1fr);
+  align-items: baseline;
+  gap: .4em;
+  padding: .3em 0;
+  border-bottom: 1px solid rgba(155,197,174,.12);
+}
+.arc-boot-channel::before { content: '◌'; color: var(--boot-hot); }
+.arc-boot-channel[data-status=ready]::before { content:'●'; color:var(--boot-ink); }
+.arc-boot-channel span { color:#a8bbb1; }
+.arc-boot-channel strong { color:var(--boot-hot); font-weight:500; }
+.arc-boot-channel[data-status=ready] strong { color:var(--boot-ink); }
+.arc-boot .arc-boot-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #adc0b2;
+  font-size: clamp(9px, .76vw, 14px);
+}
+.arc-boot .arc-boot-state::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--boot-hot);
+}
+.arc-boot .arc-boot-bottom { align-items: baseline; margin-bottom: 10px; }
+.arc-boot .arc-boot-percent { color: var(--boot-hot); font-size: clamp(20px, 2.3vw, 44px); line-height: 1; letter-spacing: -.06em; }
+.arc-boot .arc-boot-track { height: 4px; background: rgba(170,207,185,.13); }
+.arc-boot .arc-boot-fill {
+  width: 100%; height: 100%; transform: scaleX(0); transform-origin: left;
+  background: repeating-linear-gradient(90deg, var(--boot-ink) 0 5px, transparent 5px 7px);
+}
+@media (max-aspect-ratio: 1/1) {
+  .arc-boot .arc-boot-main { justify-content: flex-end; padding-bottom: 2vh; }
+  .arc-boot .arc-boot-art { width: 100%; height: 48%; right: 0; top: 0; }
+  .arc-boot .arc-boot-inventory { width:100%; }
+  .arc-boot .arc-boot-name { font-size:clamp(42px,6.8vh,95px); }
+  .arc-boot .arc-boot-name br { display:none; }
+  .arc-boot .arc-boot-name b { margin-left:.19em; }
+}
+@media (max-height:550px) and (min-aspect-ratio:1/1){
+  .arc-boot{padding:16px 4vw}
+  .arc-boot .arc-boot-main{gap:5px}
+  .arc-boot .arc-boot-name{font-size:clamp(35px,12vh,65px)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-boot { transition: none; }
+}
