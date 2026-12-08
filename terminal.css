@@ -48,3 +48,10 @@ footer{color:var(--muted);font-size:.59rem;letter-spacing:.065em;text-transform:
   .shell>footer{grid-template-columns:1fr auto;row-gap:.15rem}
   .shell>footer .footer-credit{grid-column:1/-1;grid-row:2}
 }
+
+.panel-scroller{min-height:0;overflow-y:auto;touch-action:pan-y}
+.panel-scroller::-webkit-scrollbar,.page::-webkit-scrollbar{width:12px}
+.panel-scroller::-webkit-scrollbar-thumb,.page::-webkit-scrollbar-thumb{background:var(--low);border:3px solid var(--panel);border-radius:8px}
+.panel-scroll-buttons{display:inline-flex;flex:none;margin-left:auto;gap:2px}
+.panel-scroll-buttons button{font:600 .94rem var(--mono);color:var(--arc-mint);border:1px solid var(--border);min-width:1.55rem;min-height:1.5rem;padding:0}
+.panel-scroll-buttons button:hover,.panel-scroll-buttons button:focus-visible{background:var(--subborder)}
